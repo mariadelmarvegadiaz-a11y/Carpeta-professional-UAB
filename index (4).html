@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maria del Mar Vega Díaz · Traductora i Intèrpret</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --ink: #1C1A17;
+    --ink-soft: #3D3A35;
+    --ink-muted: #7A766E;
+    --accent: #B5612A;
+    --accent-light: #E8C9B0;
+    --accent-pale: #F5ECE4;
+    --line: #DDD8D0;
+    --white: #FDFAF7;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Syne', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,243,238,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .lang-toggle {
+    background: none; border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 4px 10px;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: all 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-char {
+    position: absolute;
+    right: -0.05em;
+    top: 50%;
+    transform: translateY(-52%);
+    font-family: var(--font-display);
+    font-size: clamp(14rem, 28vw, 26rem);
+    font-weight: 300;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .hero-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 3rem;
+  }
+  .lang-badges {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .lang-badge {
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    background: var(--white);
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .lang-badge.native { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .lang-badge.c2 { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .lang-badge.b2 { border-color: var(--accent); color: var(--accent); }
+  .lang-badge span { opacity: 0.7; font-size: 0.65rem; margin-left: 4px; }
+  .lang-arrow { color: var(--accent); font-family: var(--font-display); font-size: 1.2rem; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 13px 32px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 32px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--ink); }
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 4rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .scroll-line { width: 40px; height: 1px; background: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-label::after { content: ''; flex: 0 0 40px; height: 1px; background: var(--accent); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* CARTA */
+  #carta { background: var(--white); }
+  .carta-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+  .carta-meta-item { margin-bottom: 1.5rem; }
+  .carta-meta-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 0.3rem; }
+  .carta-meta-value { font-family: var(--font-display); font-size: 1rem; color: var(--ink); }
+  .carta-body { border-left: 2px solid var(--accent); padding-left: 2.5rem; }
+  .carta-salutacio { font-family: var(--font-display); font-size: 1.1rem; color: var(--accent); font-style: italic; margin-bottom: 1.5rem; }
+  .carta-text { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.9; margin-bottom: 1.1rem; }
+  .carta-comiat { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .carta-comiat p { font-size: 0.82rem; color: var(--ink-muted); font-style: italic; margin-bottom: 0.4rem; }
+  .carta-firma { font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; color: var(--ink); }
+
+  /* PERFIL */
+  #perfil { background: var(--cream); }
+  .perfil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .perfil-text { font-family: var(--font-display); font-size: 1.25rem; font-weight: 300; line-height: 1.7; color: var(--ink-soft); }
+  .perfil-list { list-style: none; }
+  .perfil-list li { padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: 0.8rem; letter-spacing: 0.04em; color: var(--ink-soft); display: flex; gap: 1rem; align-items: flex-start; }
+  .perfil-list li::before { content: '·'; color: var(--accent); font-size: 1.2rem; flex-shrink: 0; line-height: 1.4; }
+
+  /* SERVEIS */
+  #serveis { background: var(--white); }
+  .serveis-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5px; background: var(--line); border: 1.5px solid var(--line); margin-bottom: 2rem; }
+  .servei-card { background: var(--white); padding: 1.75rem; transition: background 0.2s; }
+  .servei-card:hover { background: var(--accent-pale); }
+  .servei-nom { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--ink); }
+  .servei-combo { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 1.25rem; text-transform: uppercase; }
+  .servei-preus { display: flex; gap: 1.5rem; }
+  .preu-label { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 2px; }
+  .preu-value { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--ink); }
+  .preu-value.accent { color: var(--accent); }
+  .serveis-nota { font-size: 0.78rem; color: var(--ink-muted); border-left: 2px solid var(--accent); padding-left: 1rem; font-style: italic; }
+
+  /* EXPERIÈNCIA */
+  #experiencia { background: var(--cream); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
+  .timeline-item { position: relative; padding: 0 0 3.5rem 2.5rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -2rem; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--cream); border: 1.5px solid var(--accent); transform: translateX(-3px); }
+  .timeline-date { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .timeline-role { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--ink); margin-bottom: 0.25rem; }
+  .timeline-company { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 0.75rem; }
+  .timeline-desc { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.7; max-width: 600px; }
+  .timeline-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+  .tag { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--line); padding: 3px 10px; border-radius: 2px; color: var(--ink-muted); }
+
+  /* MOSTRES */
+  #mostres { background: var(--white); }
+  .mostres-grid { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .mostra-item { background: var(--white); overflow: hidden; }
+  .mostra-header { padding: 1.75rem 2rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; transition: background 0.2s; }
+  .mostra-header:hover { background: var(--accent-pale); }
+  .mostra-num { font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 0.25rem; }
+  .mostra-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--ink); }
+  .mostra-arrow { font-size: 1.2rem; color: var(--accent); transition: transform 0.3s; flex-shrink: 0; }
+  .mostra-item.open .mostra-arrow { transform: rotate(90deg); }
+  .mostra-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .mostra-item.open .mostra-body { max-height: 800px; }
+  .mostra-content { padding: 0 2rem 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .mostra-content p { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.8; margin-bottom: 1rem; }
+  .mostra-content p:last-child { margin-bottom: 0; }
+  .mostra-competencies { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .comp-tag { font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent-pale); color: var(--accent); border: 1px solid var(--accent-light); padding: 4px 12px; border-radius: 2px; }
+
+  /* FORMACIÓ */
+  #formacio { background: var(--cream); }
+  .formacio-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4rem; }
+  .formacio-bloc-title { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+  .formacio-entry { margin-bottom: 1.75rem; }
+  .formacio-year { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 0.2rem; }
+  .formacio-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 500; color: var(--ink); line-height: 1.3; margin-bottom: 0.2rem; }
+  .formacio-inst { font-size: 0.75rem; color: var(--ink-muted); }
+  .eines { display: flex; flex-direction: column; gap: 0.75rem; }
+  .eina { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 3px; background: var(--white); font-size: 0.8rem; color: var(--ink-soft); letter-spacing: 0.04em; }
+  .eina::before { content: '◈'; color: var(--accent); font-size: 0.7rem; }
+
+  /* FACTURA */
+  #factura { background: var(--accent-pale); }
+  .factura-wrap { max-width: 700px; }
+  .factura-doc { background: var(--white); border: 1px solid var(--line); padding: 3rem; margin-bottom: 2rem; }
+  .factura-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .factura-from { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.7; }
+  .factura-from strong { display: block; font-size: 0.95rem; color: var(--ink); margin-bottom: 0.25rem; font-family: var(--font-display); }
+  .factura-num { font-family: var(--font-display); font-size: 2rem; font-weight: 300; color: var(--accent); letter-spacing: 0.05em; }
+  .factura-num small { display: block; font-family: var(--font-body); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-muted); }
+  .factura-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+  .factura-party-label { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .factura-party-info { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
+  .factura-party-info strong { display: block; color: var(--ink); font-size: 0.88rem; }
+  .factura-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 1.5rem; }
+  .factura-table th { text-align: left; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-muted); padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+  .factura-table th:not(:first-child) { text-align: right; }
+  .factura-table td { padding: 0.75rem 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; }
+  .factura-table td:not(:first-child) { text-align: right; }
+  .factura-totals { display: grid; grid-template-columns: 1fr 1fr; }
+  .factura-total-row { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.82rem; color: var(--ink-soft); }
+  .factura-total-row.final { border-top: 1.5px solid var(--ink); margin-top: 0.5rem; padding-top: 0.75rem; font-size: 0.95rem; color: var(--ink); font-weight: 500; }
+  .factura-total-row.final .amount { font-family: var(--font-display); font-size: 1.4rem; color: var(--accent); }
+
+  /* CONTACTE */
+  #contacte { background: var(--ink); color: var(--cream); }
+  #contacte .section-label { color: var(--accent-light); }
+  #contacte .section-label::after { background: var(--accent-light); }
+  #contacte .section-title { color: var(--cream); }
+  .contacte-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .contacte-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contacte-item { display: flex; flex-direction: column; gap: 0.25rem; }
+  .contacte-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-light); }
+  .contacte-value { font-family: var(--font-display); font-size: 1.1rem; color: var(--cream); }
+  .contacte-value a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  .contacte-value a:hover { border-color: var(--accent-light); }
+  .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+  .social-link { width: 42px; height: 42px; border: 1px solid rgba(255,255,255,0.2); border-radius: 2px; display: flex; align-items: center; justify-content: center; color: var(--cream); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.08em; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--accent-light); color: var(--accent-light); }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(247,243,238,0.6); display: block; margin-bottom: 0.5rem; }
+  .form-input, .form-textarea { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 2px; padding: 12px 14px; font-family: var(--font-body); font-size: 0.85rem; color: var(--cream); outline: none; transition: border-color 0.2s; }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(247,243,238,0.3); }
+  .form-input:focus, .form-textarea:focus { border-color: var(--accent-light); }
+  .form-textarea { min-height: 140px; resize: vertical; }
+  .btn-send { background: var(--accent); color: #fff; border: none; border-radius: 2px; padding: 14px 36px; font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; width: 100%; }
+  .btn-send:hover { background: #9e4e1e; }
+
+  footer { background: #111; padding: 2rem 4rem; display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem; letter-spacing: 0.08em; color: rgba(247,243,238,0.35); }
+
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 60px; left: 0; right: 0; background: var(--cream); padding: 1.5rem; gap: 1rem; border-bottom: 1px solid var(--line); z-index: 99; }
+    .hamburger { display: flex; }
+    .hero { padding: 90px 1.5rem 3rem; }
+    .hero-bg-char { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .perfil-grid, .contacte-grid, .formacio-grid, .carta-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .factura-header { flex-direction: column; gap: 1rem; }
+    .factura-parties { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+    .scroll-hint { display: none; }
+  }
+  @media print {
+    nav, #hero, #carta, #perfil, #serveis, #experiencia, #mostres, #formacio, #contacte, footer { display: none; }
+    #factura { display: block !important; background: white; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Navegació principal">
+  <a href="#" class="nav-logo">Maria del Mar Vega</a>
+  <ul class="nav-links" id="nav-menu">
+    <li><a href="#carta" data-ca="Carta" data-es="Carta">Carta</a></li>
+    <li><a href="#perfil" data-ca="Perfil" data-es="Perfil">Perfil</a></li>
+    <li><a href="#serveis" data-ca="Serveis" data-es="Servicios">Serveis</a></li>
+    <li><a href="#experiencia" data-ca="Experiència" data-es="Experiencia">Experiència</a></li>
+    <li><a href="#mostres" data-ca="Mostres" data-es="Muestras">Mostres</a></li>
+    <li><a href="#formacio" data-ca="Formació" data-es="Formación">Formació</a></li>
+    <li><a href="#contacte" data-ca="Contacte" data-es="Contacto">Contacte</a></li>
+    <li><button class="lang-toggle" id="lang-btn">ES</button></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Obrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hero" aria-label="Presentació">
+  <div class="hero-bg-char" aria-hidden="true">語</div>
+  <p class="hero-eyebrow fade-up" data-ca="Traductora · Intèrpret · Mediadora Lingüística" data-es="Traductora · Intérprete · Mediadora Lingüística">Traductora · Intèrpret · Mediadora Lingüística</p>
+  <h1 class="hero-name fade-up" style="transition-delay:0.1s">Maria del Mar<br><em>Vega Díaz</em></h1>
+  <p class="hero-subtitle fade-up" style="transition-delay:0.2s" data-ca="Grau en Traducció i Interpretació · Universitat Autònoma de Barcelona" data-es="Grado en Traducción e Interpretación · Universitat Autònoma de Barcelona">Grau en Traducció i Interpretació · Universitat Autònoma de Barcelona</p>
+  <div class="lang-badges fade-up" style="transition-delay:0.3s">
+    <span class="lang-badge native">CA <span data-ca="natiu" data-es="nativo">natiu</span></span>
+    <span class="lang-badge native">ES <span data-ca="natiu" data-es="nativo">natiu</span></span>
+    <span class="lang-arrow">↔</span>
+    <span class="lang-badge c2">EN <span>C2</span></span>
+    <span class="lang-badge b2">JA <span>B2</span></span>
+  </div>
+  <div class="hero-ctas fade-up" style="transition-delay:0.4s">
+    <a href="#contacte" class="btn-primary" data-ca="Contacta'm" data-es="Contáctame">Contacta'm</a>
+    <a href="#serveis" class="btn-secondary" data-ca="Veure serveis" data-es="Ver servicios">Veure serveis</a>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="scroll-line"></span>
+    <span data-ca="Desplaça't" data-es="Desplázate">Desplaça't</span>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta">
+  <div class="section-label" data-ca="Documentació" data-es="Documentación">Documentació</div>
+  <div class="carta-grid">
+    <div>
+      <h2 class="section-title"><em data-ca="Carta de" data-es="Carta de">Carta de</em><br><span data-ca="presentació" data-es="presentación">presentació</span></h2>
+      <div class="carta-meta-item"><div class="carta-meta-label" data-ca="Remitent" data-es="Remitente">Remitent</div><div class="carta-meta-value">Maria del Mar Vega Díaz</div></div>
+      <div class="carta-meta-item"><div class="carta-meta-label" data-ca="Especialitat" data-es="Especialidad">Especialitat</div><div class="carta-meta-value" data-ca="Traducció i Interpretació" data-es="Traducción e Interpretación">Traducció i Interpretació</div></div>
+      <div class="carta-meta-item"><div class="carta-meta-label" data-ca="Llengües" data-es="Lenguas">Llengües</div><div class="carta-meta-value">CA · ES · EN · JA</div></div>
+    </div>
+    <div class="carta-body fade-up">
+      <p class="carta-salutacio" data-ca="Benvolgut/Benvolguda responsable de selecció," data-es="Estimado/Estimada responsable de selección,">Benvolgut/Benvolguda responsable de selecció,</p>
+      <p class="carta-text" data-ca="Em poso en contacte amb vosaltres per expressar el meu interès a formar part dels projectes que desenvolupa la vostra empresa i posar a disposició els coneixements, les habilitats i l'experiència adquirits durant la meva formació en Traducció i Interpretació." data-es="Me pongo en contacto con vosotros para expresar mi interés en formar parte de los proyectos que desarrolla vuestra empresa y poner a disposición los conocimientos, las habilidades y la experiencia adquiridos durante mi formación en Traducción e Interpretación.">Em poso en contacte amb vosaltres per expressar el meu interès a formar part dels projectes que desenvolupa la vostra empresa i posar a disposició els coneixements, les habilitats i l'experiència adquirits durant la meva formació en Traducció i Interpretació.</p>
+      <p class="carta-text" data-ca="Al llarg dels meus estudis he desenvolupat una sòlida capacitat d'aprenentatge, adaptació i organització, així com competències de comunicació oral i escrita que considero essencials per oferir un servei lingüístic de qualitat. La participació en projectes acadèmics i pràctiques professionals m'ha permès treballar de manera eficient en equip, gestionar terminis exigents i afrontar nous reptes amb iniciativa, responsabilitat i flexibilitat." data-es="A lo largo de mis estudios he desarrollado una sólida capacidad de aprendizaje, adaptación y organización, así como competencias de comunicación oral y escrita que considero esenciales para ofrecer un servicio lingüístico de calidad. La participación en proyectos académicos y prácticas profesionales me ha permitido trabajar de manera eficiente en equipo, gestionar plazos exigentes y afrontar nuevos retos con iniciativa, responsabilidad y flexibilidad.">Al llarg dels meus estudis he desenvolupat una sòlida capacitat d'aprenentatge, adaptació i organització, així com competències de comunicació oral i escrita que considero essencials per oferir un servei lingüístic de qualitat. La participació en projectes acadèmics i pràctiques professionals m'ha permès treballar de manera eficient en equip, gestionar terminis exigents i afrontar nous reptes amb iniciativa, responsabilitat i flexibilitat.</p>
+      <p class="carta-text" data-ca="La meva trajectòria professional ha contribuït a reforçar aquestes competències. He realitzat pràctiques com a intèrpret, experiència que m'ha permès desenvolupar habilitats de mediació lingüística i intercultural. També he treballat com a informadora de sala en un museu, professora particular, Au Pair a Eslovènia i Group Leader a Anglaterra, funcions que han potenciat la meva capacitat de comunicació, resolució de problemes i adaptació a entorns multiculturals." data-es="Mi trayectoria profesional ha contribuido a reforzar estas competencias. He realizado prácticas como intérprete, experiencia que me ha permitido desarrollar habilidades de mediación lingüística e intercultural. También he trabajado como informadora de sala en un museo, profesora particular, Au Pair en Eslovenia y Group Leader en Inglaterra, funciones que han potenciado mi capacidad de comunicación, resolución de problemas y adaptación a entornos multiculturales.">La meva trajectòria professional ha contribuït a reforçar aquestes competències. He realitzat pràctiques com a intèrpret, experiència que m'ha permès desenvolupar habilitats de mediació lingüística i intercultural. També he treballat com a informadora de sala en un museu, professora particular, Au Pair a Eslovènia i Group Leader a Anglaterra, funcions que han potenciat la meva capacitat de comunicació, resolució de problemes i adaptació a entorns multiculturals.</p>
+      <p class="carta-text" data-ca="A més, la participació en programes internacionals, incloent-hi una experiència Erasmus+ a Irlanda, m'ha proporcionat una visió oberta i global, així com una gran facilitat per relacionar-me amb persones de diferents contextos culturals. Les meves llengües de treball són el català, el castellà, l'anglès i el japonès, fet que em permet desenvolupar-me en entorns multilingües i contribuir a una comunicació eficaç entre interlocutors de diferents procedències." data-es="Además, la participación en programas internacionales, incluyendo una experiencia Erasmus+ en Irlanda, me ha proporcionado una visión abierta y global, así como una gran facilidad para relacionarme con personas de diferentes contextos culturales. Mis lenguas de trabajo son el catalán, el castellano, el inglés y el japonés, lo que me permite desenvolverme en entornos multilingües y contribuir a una comunicación eficaz entre interlocutores de diferentes procedencias.">A més, la participació en programes internacionals, incloent-hi una experiència Erasmus+ a Irlanda, m'ha proporcionat una visió oberta i global, així com una gran facilitat per relacionar-me amb persones de diferents contextos culturals. Les meves llengües de treball són el català, el castellà, l'anglès i el japonès, fet que em permet desenvolupar-me en entorns multilingües i contribuir a una comunicació eficaç entre interlocutors de diferents procedències.</p>
+      <p class="carta-text" data-ca="Soc una persona compromesa, responsable i exigent amb la qualitat dels resultats que ofereixo, una actitud que s'ha reflectit tant en el meu recorregut acadèmic com professional. També disposo de cartes de recomanació que acrediten la meva implicació i el meu rendiment en experiències laborals anteriors." data-es="Soy una persona comprometida, responsable y exigente con la calidad de los resultados que ofrezco, una actitud que se ha reflejado tanto en mi recorrido académico como profesional. También dispongo de cartas de recomendación que acreditan mi implicación y mi rendimiento en experiencias laborales anteriores.">Soc una persona compromesa, responsable i exigent amb la qualitat dels resultats que ofereixo, una actitud que s'ha reflectit tant en el meu recorregut acadèmic com professional. També disposo de cartes de recomanació que acrediten la meva implicació i el meu rendiment en experiències laborals anteriors.</p>
+      <p class="carta-text" data-ca="M'agradaria tenir l'oportunitat d'ampliar personalment la informació sobre la meva formació i experiència, així com explicar de quina manera les meves competències poden contribuir als objectius de la vostra organització. Resto a la vostra disposició per concertar una entrevista quan ho considereu convenient." data-es="Me gustaría tener la oportunidad de ampliar personalmente la información sobre mi formación y experiencia, así como explicar de qué manera mis competencias pueden contribuir a los objetivos de vuestra organización. Quedo a vuestra disposición para concertar una entrevista cuando lo consideréis conveniente.">M'agradaria tenir l'oportunitat d'ampliar personalment la informació sobre la meva formació i experiència, així com explicar de quina manera les meves competències poden contribuir als objectius de la vostra organització. Resto a la vostra disposició per concertar una entrevista quan ho considereu convenient.</p>
+      <div class="carta-comiat">
+        <p data-ca="Atentament," data-es="Atentamente,">Atentament,</p>
+        <p class="carta-firma">Maria del Mar Vega Díaz</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFIL -->
+<section id="perfil">
+  <div class="section-label" data-ca="Sobre mi" data-es="Sobre mí">Sobre mi</div>
+  <div class="perfil-grid">
+    <div>
+      <h2 class="section-title"><em data-ca="Perfil" data-es="Perfil">Perfil</em><br><span data-ca="professional" data-es="profesional">professional</span></h2>
+      <p class="perfil-text fade-up" data-ca="Traductora i intèrpret en formació, especialitzada en la combinació lingüística català/castellà ↔ anglès, amb el japonès com a quarta llengua de treball. Una trajectòria marcada per l'experiència internacional, el rigor acadèmic i la passió per la comunicació intercultural." data-es="Traductora e intérprete en formación, especializada en la combinación lingüística catalán/castellano ↔ inglés, con el japonés como cuarta lengua de trabajo. Una trayectoria marcada por la experiencia internacional, el rigor académico y la pasión por la comunicación intercultural.">Traductora i intèrpret en formació, especialitzada en la combinació lingüística català/castellà ↔ anglès, amb el japonès com a quarta llengua de treball. Una trajectòria marcada per l'experiència internacional, el rigor acadèmic i la passió per la comunicació intercultural.</p>
+    </div>
+    <ul class="perfil-list fade-up">
+      <li data-ca="Graduada en Traducció i Interpretació, UAB (2022–2026)" data-es="Graduada en Traducción e Interpretación, UAB (2022–2026)">Graduada en Traducció i Interpretació, UAB (2022–2026)</li>
+      <li data-ca="Especialitzada en interpretació d'enllaç EN↔CA/ES, traducció literària i correcció de textos" data-es="Especializada en interpretación de enlace EN↔CA/ES, traducción literaria y corrección de textos">Especialitzada en interpretació d'enllaç EN↔CA/ES, traducció literària i correcció de textos</li>
+      <li data-ca="Japonès B2 · Erasmus+ a Irlanda · Au Pair a Eslovènia · Group Leader a Anglaterra" data-es="Japonés B2 · Erasmus+ en Irlanda · Au Pair en Eslovenia · Group Leader en Inglaterra">Japonès B2 · Erasmus+ a Irlanda · Au Pair a Eslovènia · Group Leader a Anglaterra</li>
+      <li data-ca="Pràctiques d'intèrpret en torneigs internacionals · Komm Mit, 2026" data-es="Prácticas de intérprete en torneos internacionales · Komm Mit, 2026">Pràctiques d'intèrpret en torneigs internacionals · Komm Mit, 2026</li>
+      <li data-ca="Perfil multicultural, polivalent i exigent amb la qualitat" data-es="Perfil multicultural, polivalente y exigente con la calidad">Perfil multicultural, polivalent i exigent amb la qualitat</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVEIS -->
+<section id="serveis">
+  <div class="section-label" data-ca="Tarifes" data-es="Tarifas">Tarifes</div>
+  <h2 class="section-title"><em data-ca="Serveis" data-es="Servicios">Serveis</em><br><span data-ca="i tarifes" data-es="y tarifas">i tarifes</span></h2>
+  <div class="serveis-grid fade-up">
+    <div class="servei-card"><p class="servei-combo">EN ↔ CA / ES</p><p class="servei-nom" data-ca="Interpretació d'enllaç" data-es="Interpretación de enlace">Interpretació d'enllaç</p><div class="servei-preus"><div><p class="preu-label" data-ca="Client directe" data-es="Cliente directo">Client directe</p><p class="preu-value accent">45 €<small style="font-size:0.65rem">/h</small></p></div><div><p class="preu-label" data-ca="Agència" data-es="Agencia">Agència</p><p class="preu-value">35 €<small style="font-size:0.65rem">/h</small></p></div></div></div>
+    <div class="servei-card"><p class="servei-combo">EN ↔ CA / ES</p><p class="servei-nom" data-ca="Interpretació presencial (mitja jornada)" data-es="Interpretación presencial (media jornada)">Interpretació presencial (mitja jornada)</p><div class="servei-preus"><div><p class="preu-label" data-ca="Client directe" data-es="Cliente directo">Client directe</p><p class="preu-value accent">160 €<small style="font-size:0.65rem">/4h</small></p></div><div><p class="preu-label" data-ca="Agència" data-es="Agencia">Agència</p><p class="preu-value">120 €<small style="font-size:0.65rem">/4h</small></p></div></div></div>
+    <div class="servei-card"><p class="servei-combo">EN ↔ CA / ES</p><p class="servei-nom" data-ca="Interpretació presencial (jornada completa)" data-es="Interpretación presencial (jornada completa)">Interpretació presencial (jornada completa)</p><div class="servei-preus"><div><p class="preu-label" data-ca="Client directe" data-es="Cliente directo">Client directe</p><p class="preu-value accent">300 €<small style="font-size:0.65rem">/8h</small></p></div><div><p class="preu-label" data-ca="Agència" data-es="Agencia">Agència</p><p class="preu-value">240 €<small style="font-size:0.65rem">/8h</small></p></div></div></div>
+    <div class="servei-card"><p class="servei-combo">EN ↔ CA / ES</p><p class="servei-nom" data-ca="Interpretació telefònica / videotrucada" data-es="Interpretación telefónica / videollamada">Interpretació telefònica / videotrucada</p><div class="servei-preus"><div><p class="preu-label" data-ca="Client directe" data-es="Cliente directo">Client directe</p><p class="preu-value accent">40 €<small style="font-size:0.65rem">/h</small></p></div><div><p class="preu-label" data-ca="Agència" data-es="Agencia">Agència</p><p class="preu-value">30 €<small style="font-size:0.65rem">/h</small></p></div></div></div>
+    <div class="servei-card"><p class="servei-combo">EN ↔ CA / ES</p><p class="servei-nom" data-ca="Acompanyament lingüístic (negocis/turisme)" data-es="Acompañamiento lingüístico (negocios/turismo)">Acompanyament lingüístic (negocis/turisme)</p><div class="servei-preus"><div><p class="preu-label" data-ca="Client directe" data-es="Cliente directo">Client directe</p><p class="preu-value accent">50 €<small style="font-size:0.65rem">/h</small></p></div><div><p class="preu-label" data-ca="Agència" data-es="Agencia">Agència</p><p class="preu-value">40 €<small style="font-size:0.65rem">/h</small></p></div></div></div>
+    <div class="servei-card"><p class="servei-combo">EN ↔ CA / ES</p><p class="servei-nom" data-ca="Mediació intercultural" data-es="Mediación intercultural">Mediació intercultural</p><div class="servei-preus"><div><p class="preu-label" data-ca="Client directe" data-es="Cliente directo">Client directe</p><p class="preu-value accent">55 €<small style="font-size:0.65rem">/h</small></p></div><div><p class="preu-label" data-ca="Agència" data-es="Agencia">Agència</p><p class="preu-value">45 €<small style="font-size:0.65rem">/h</small></p></div></div></div>
+    <div class="servei-card"><p class="servei-combo">EN ↔ CA / ES</p><p class="servei-nom" data-ca="Preparació prèvia (documentació i glossaris)" data-es="Preparación previa (documentación y glosarios)">Preparació prèvia (documentació i glossaris)</p><div class="servei-preus"><div><p class="preu-label" data-ca="Client directe" data-es="Cliente directo">Client directe</p><p class="preu-value accent">25 €<small style="font-size:0.65rem">/h</small></p></div><div><p class="preu-label" data-ca="Agència" data-es="Agencia">Agència</p><p class="preu-value">20 €<small style="font-size:0.65rem">/h</small></p></div></div></div>
+  </div>
+  <p class="serveis-nota fade-up" data-ca="Les tarifes per al japonès es consulten per separat segons el tipus i volum de l'encàrrec." data-es="Las tarifas para el japonés se consultan por separado según el tipo y volumen del encargo.">Les tarifes per al japonès es consulten per separat segons el tipus i volum de l'encàrrec.</p>
+</section>
+
+<!-- EXPERIÈNCIA -->
+<section id="experiencia">
+  <div class="section-label" data-ca="Trajectòria" data-es="Trayectoria">Trajectòria</div>
+  <h2 class="section-title"><em data-ca="Experiència" data-es="Experiencia">Experiència</em><br><span data-ca="professional" data-es="profesional">professional</span></h2>
+  <div class="timeline fade-up">
+    <div class="timeline-item">
+      <p class="timeline-date">2026</p>
+      <p class="timeline-role" data-ca="Intèrpret en pràctiques" data-es="Intérprete en prácticas">Intèrpret en pràctiques</p>
+      <p class="timeline-company">Komm Mit International</p>
+      <p class="timeline-desc" data-ca="Interpretació EN/FR en torneig internacional de futbol. Mediació lingüística entre equips de diverses procedències i el personal local de l'organització. Gestió de conflictes i comunicació en entorns d'alta tensió emocional." data-es="Interpretación EN/FR en torneo internacional de fútbol. Mediación lingüística entre equipos de diversas procedencias y el personal local de la organización. Gestión de conflictos y comunicación en entornos de alta tensión emocional.">Interpretació EN/FR en torneig internacional de futbol. Mediació lingüística entre equips de diverses procedències i el personal local de l'organització. Gestió de conflictes i comunicació en entorns d'alta tensió emocional.</p>
+      <div class="timeline-tags"><span class="tag">Interpretació consecutiva</span><span class="tag">Mediació intercultural</span><span class="tag">Gestió de conflictes</span><span class="tag">EN / FR / ES</span></div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">2025</p>
+      <p class="timeline-role">Group Leader</p>
+      <p class="timeline-company">Project International · Anglaterra</p>
+      <p class="timeline-desc" data-ca="Supervisió i acompanyament de grups internacionals d'estudiants. Coordinació amb equips locals i resolució d'incidències en entorn multicultural i multilingüe." data-es="Supervisión y acompañamiento de grupos internacionales de estudiantes. Coordinación con equipos locales y resolución de incidencias en entorno multicultural y multilingüe.">Supervisió i acompanyament de grups internacionals d'estudiants. Coordinació amb equips locals i resolució d'incidències en entorn multicultural i multilingüe.</p>
+      <div class="timeline-tags"><span class="tag">Lideratge</span><span class="tag">Comunicació intercultural</span><span class="tag">EN</span></div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">2024–2025</p>
+      <p class="timeline-role" data-ca="Informadora de sala" data-es="Informadora de sala">Informadora de sala</p>
+      <p class="timeline-company">MagmaCultura</p>
+      <p class="timeline-desc" data-ca="Atenció al client internacional en entorn museístic multicultural. Comunicació diària en anglès, organització d'activitats, gestió d'accessos i venda d'entrades." data-es="Atención al cliente internacional en entorno museístico multicultural. Comunicación diaria en inglés, organización de actividades, gestión de accesos y venta de entradas.">Atenció al client internacional en entorn museístic multicultural. Comunicació diària en anglès, organització d'activitats, gestió d'accessos i venda d'entrades.</p>
+      <div class="timeline-tags"><span class="tag">Atenció al client</span><span class="tag">EN</span><span class="tag">Resolució de problemes</span></div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">2023</p>
+      <p class="timeline-role">Au Pair</p>
+      <p class="timeline-company">AuPairWorld · Eslovènia</p>
+      <p class="timeline-desc" data-ca="Immersió en entorn internacional i multicultural. Comunicació diària en anglès. Organització i planificació d'activitats." data-es="Inmersión en entorno internacional y multicultural. Comunicación diaria en inglés. Organización y planificación de actividades.">Immersió en entorn internacional i multicultural. Comunicació diària en anglès. Organització i planificació d'activitats.</p>
+      <div class="timeline-tags"><span class="tag">Adaptació cultural</span><span class="tag">EN</span></div>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">2019–2025</p>
+      <p class="timeline-role" data-ca="Professora particular" data-es="Profesora particular">Professora particular</p>
+      <p class="timeline-company" data-ca="Autònoma" data-es="Autónoma">Autònoma</p>
+      <p class="timeline-desc" data-ca="Docència de català, castellà, anglès i japonès. Tracte personalitzat adaptat a perfils i necessitats diverses. Desenvolupament d'habilitats comunicatives i organitzatives." data-es="Docencia de catalán, castellano, inglés y japonés. Trato personalizado adaptado a perfiles y necesidades diversas. Desarrollo de habilidades comunicativas y organizativas.">Docència de català, castellà, anglès i japonès. Tracte personalitzat adaptat a perfils i necessitats diverses. Desenvolupament d'habilitats comunicatives i organitzatives.</p>
+      <div class="timeline-tags"><span class="tag">Docència</span><span class="tag">CA / ES / EN / JA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOSTRES -->
+<section id="mostres">
+  <div class="section-label" data-ca="Pràctiques" data-es="Prácticas">Pràctiques</div>
+  <h2 class="section-title"><em data-ca="Mostres" data-es="Muestras">Mostres</em><br><span data-ca="de feina" data-es="de trabajo">de feina</span></h2>
+  <div class="mostres-grid fade-up">
+
+    <div class="mostra-item">
+      <div class="mostra-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleMostra(this)">
+        <div><p class="mostra-num" data-ca="Mostra 01" data-es="Muestra 01">Mostra 01</p><p class="mostra-title" data-ca="Interpretació entre equips internacionals i personal de l'organització" data-es="Interpretación entre equipos internacionales y personal de la organización">Interpretació entre equips internacionals i personal de l'organització</p></div>
+        <span class="mostra-arrow">›</span>
+      </div>
+      <div class="mostra-body">
+        <div class="mostra-content">
+          <p data-ca="Una de les meves principals funcions durant les pràctiques va consistir a actuar com a intèrpret durant un torneig internacional de futbol organitzat per l'empresa Komm Mit. La meva tasca principal era facilitar la comunicació entre els equips participants i el personal local encarregat de l'organització dels partits." data-es="Una de mis principales funciones durante las prácticas consistió en actuar como intérprete durante un torneo internacional de fútbol organizado por la empresa Komm Mit. Mi tarea principal era facilitar la comunicación entre los equipos participantes y el personal local encargado de la organización de los partidos.">Una de les meves principals funcions durant les pràctiques va consistir a actuar com a intèrpret durant un torneig internacional de futbol organitzat per l'empresa Komm Mit. La meva tasca principal era facilitar la comunicació entre els equips participants i el personal local encarregat de l'organització dels partits.</p>
+          <p data-ca="Els equips procedien de diferents països i, tot i que la llengua vehicular era l'anglès, el nivell lingüístic dels participants era molt divers. Alguns entrenadors i jugadors eren parlants nadius d'anglès, mentre que d'altres utilitzaven aquesta llengua com a idioma de comunicació internacional. Aquesta situació exigia una gran capacitat d'adaptació a accents molt diferents, velocitats de parla diverses i nivells desiguals de competència lingüística." data-es="Los equipos procedían de diferentes países y, aunque la lengua vehicular era el inglés, el nivel lingüístico de los participantes era muy diverso. Algunos entrenadores y jugadores eran hablantes nativos de inglés, mientras que otros utilizaban esta lengua como idioma de comunicación internacional. Esta situación exigía una gran capacidad de adaptación a acentos muy diferentes, velocidades de habla diversas y niveles desiguales de competencia lingüística.">Els equips procedien de diferents països i, tot i que la llengua vehicular era l'anglès, el nivell lingüístic dels participants era molt divers. Alguns entrenadors i jugadors eren parlants nadius d'anglès, mentre que d'altres utilitzaven aquesta llengua com a idioma de comunicació internacional. Aquesta situació exigia una gran capacitat d'adaptació a accents molt diferents, velocitats de parla diverses i nivells desiguals de competència lingüística.</p>
+          <p data-ca="Per superar aquestes dificultats, vaig adoptar diferents estratègies. Quan era necessari, demanava aclariments per assegurar una comprensió correcta del missatge, reformulava algunes explicacions amb un llenguatge més accessible i verificava que totes les parts haguessin entès correctament la informació transmesa. Aquesta experiència em va permetre desenvolupar la meva capacitat d'escolta activa, flexibilitat lingüística i adaptació intercultural." data-es="Para superar estas dificultades, adopté diferentes estrategias. Cuando era necesario, pedía aclaraciones para asegurar una comprensión correcta del mensaje, reformulaba algunas explicaciones con un lenguaje más accesible y verificaba que todas las partes hubieran entendido correctamente la información transmitida. Esta experiencia me permitió desarrollar mi capacidad de escucha activa, flexibilidad lingüística y adaptación intercultural.">Per superar aquestes dificultats, vaig adoptar diferents estratègies. Quan era necessari, demanava aclariments per assegurar una comprensió correcta del missatge, reformulava algunes explicacions amb un llenguatge més accessible i verificava que totes les parts haguessin entès correctament la informació transmesa. Aquesta experiència em va permetre desenvolupar la meva capacitat d'escolta activa, flexibilitat lingüística i adaptació intercultural.</p>
+          <div class="mostra-competencies"><span class="comp-tag">Escolta activa</span><span class="comp-tag">Flexibilitat lingüística</span><span class="comp-tag">Adaptació intercultural</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mostra-item">
+      <div class="mostra-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleMostra(this)">
+        <div><p class="mostra-num" data-ca="Mostra 02" data-es="Muestra 02">Mostra 02</p><p class="mostra-title" data-ca="Mediació entre el personal local i el personal de Komm Mit" data-es="Mediación entre el personal local y el personal de Komm Mit">Mediació entre el personal local i el personal de Komm Mit</p></div>
+        <span class="mostra-arrow">›</span>
+      </div>
+      <div class="mostra-body">
+        <div class="mostra-content">
+          <p data-ca="Una altra tasca habitual consistia a interpretar entre el personal local dels camps de futbol (àrbitres, responsables de les instal·lacions i treballadors dels camps) i els representants de l'empresa Komm Mit, majoritàriament d'origen alemany i amb coneixements limitats de castellà." data-es="Otra tarea habitual consistía en interpretar entre el personal local de los campos de fútbol (árbitros, responsables de las instalaciones y trabajadores de los campos) y los representantes de la empresa Komm Mit, mayoritariamente de origen alemán y con conocimientos limitados de castellano.">Una altra tasca habitual consistia a interpretar entre el personal local dels camps de futbol (àrbitres, responsables de les instal·lacions i treballadors dels camps) i els representants de l'empresa Komm Mit, majoritàriament d'origen alemany i amb coneixements limitats de castellà.</p>
+          <p data-ca="En aquest context, la interpretació no es limitava a una simple traducció lingüística, sinó que sovint requeria una funció de mediació per garantir que la informació s'intercanviés de manera clara i eficaç. Les converses podien tractar qüestions logístiques, incidències durant els partits, modificacions d'horaris o necessitats específiques dels equips." data-es="En este contexto, la interpretación no se limitaba a una simple traducción lingüística, sino que a menudo requería una función de mediación para garantizar que la información se intercambiara de manera clara y eficaz. Las conversaciones podían tratar cuestiones logísticas, incidencias durante los partidos, modificaciones de horarios o necesidades específicas de los equipos.">En aquest context, la interpretació no es limitava a una simple traducció lingüística, sinó que sovint requeria una funció de mediació per garantir que la informació s'intercanviés de manera clara i eficaç. Les converses podien tractar qüestions logístiques, incidències durant els partits, modificacions d'horaris o necessitats específiques dels equips.</p>
+          <p data-ca="La principal dificultat consistia a transmetre la informació amb precisió i rapidesa en situacions on les decisions s'havien de prendre de manera immediata. Per afrontar-ho, procurava mantenir un discurs clar i estructurat, prioritzant la fidelitat del missatge i evitant interpretacions personals que poguessin alterar la informació original. Aquesta experiència va reforçar les meves competències en interpretació consecutiva, gestió de la informació i resolució de problemes en entorns dinàmics." data-es="La principal dificultad consistía en transmitir la información con precisión y rapidez en situaciones donde las decisiones debían tomarse de manera inmediata. Para afrontarlo, procuraba mantener un discurso claro y estructurado, priorizando la fidelidad del mensaje y evitando interpretaciones personales que pudieran alterar la información original. Esta experiencia reforzó mis competencias en interpretación consecutiva, gestión de la información y resolución de problemas en entornos dinámicos.">La principal dificultat consistia a transmetre la informació amb precisió i rapidesa en situacions on les decisions s'havien de prendre de manera immediata. Per afrontar-ho, procurava mantenir un discurs clar i estructurat, prioritzant la fidelitat del missatge i evitant interpretacions personals que poguessin alterar la informació original. Aquesta experiència va reforçar les meves competències en interpretació consecutiva, gestió de la informació i resolució de problemes en entorns dinàmics.</p>
+          <div class="mostra-competencies"><span class="comp-tag">Interpretació consecutiva</span><span class="comp-tag">Gestió de la informació</span><span class="comp-tag">Resolució de problemes</span><span class="comp-tag">Precisió i fidelitat</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mostra-item">
+      <div class="mostra-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleMostra(this)">
+        <div><p class="mostra-num" data-ca="Mostra 03" data-es="Muestra 03">Mostra 03</p><p class="mostra-title" data-ca="Gestió de conflictes i situacions d'estrès" data-es="Gestión de conflictos y situaciones de estrés">Gestió de conflictes i situacions d'estrès</p></div>
+        <span class="mostra-arrow">›</span>
+      </div>
+      <div class="mostra-body">
+        <div class="mostra-content">
+          <p data-ca="Durant el torneig també vaig intervenir en situacions en què entrenadors, jugadors o responsables d'equip presentaven queixes relacionades amb l'organització o amb decisions esportives. En aquests casos, actuava com a intermediària entre les diferents parts implicades, especialment entre els responsables dels camps i els equips participants." data-es="Durante el torneo también intervine en situaciones en que entrenadores, jugadores o responsables de equipo presentaban quejas relacionadas con la organización o con decisiones deportivas. En estos casos, actuaba como intermediaria entre las diferentes partes implicadas, especialmente entre los responsables de los campos y los equipos participantes.">Durant el torneig també vaig intervenir en situacions en què entrenadors, jugadors o responsables d'equip presentaven queixes relacionades amb l'organització o amb decisions esportives. En aquests casos, actuava com a intermediària entre les diferents parts implicades, especialment entre els responsables dels camps i els equips participants.</p>
+          <p data-ca="L'entorn esportiu genera sovint emocions intenses i situacions de tensió, especialment quan els participants consideren que s'ha produït una injustícia o un error organitzatiu. En alguns moments vaig haver de gestionar converses amb persones enfadades o frustrades, mantenint sempre una actitud professional i neutral." data-es="El entorno deportivo genera a menudo emociones intensas y situaciones de tensión, especialmente cuando los participantes consideran que se ha producido una injusticia o un error organizativo. En algunos momentos tuve que gestionar conversaciones con personas enfadadas o frustradas, manteniendo siempre una actitud profesional y neutral.">L'entorn esportiu genera sovint emocions intenses i situacions de tensió, especialment quan els participants consideren que s'ha produït una injustícia o un error organitzatiu. En alguns moments vaig haver de gestionar converses amb persones enfadades o frustrades, mantenint sempre una actitud professional i neutral.</p>
+          <p data-ca="La principal dificultat era evitar que les emocions afectessin la qualitat de la interpretació. Per això vaig procurar mantenir la calma, escoltar activament totes les parts i transmetre els missatges de manera objectiva i respectuosa. També vaig aprendre la importància de controlar el llenguatge no verbal i el to de veu per contribuir a reduir la tensió de les converses. Aquesta experiència em va permetre desenvolupar competències relacionades amb la resistència a l'estrès, la gestió de conflictes, la comunicació interpersonal i la presa de decisions sota pressió." data-es="La principal dificultad era evitar que las emociones afectaran la calidad de la interpretación. Por eso procuré mantener la calma, escuchar activamente a todas las partes y transmitir los mensajes de manera objetiva y respetuosa. También aprendí la importancia de controlar el lenguaje no verbal y el tono de voz para contribuir a reducir la tensión de las conversaciones. Esta experiencia me permitió desarrollar competencias relacionadas con la resistencia al estrés, la gestión de conflictos, la comunicación interpersonal y la toma de decisiones bajo presión.">La principal dificultat era evitar que les emocions afectessin la qualitat de la interpretació. Per això vaig procurar mantenir la calma, escoltar activament totes les parts i transmetre els missatges de manera objectiva i respectuosa. També vaig aprendre la importància de controlar el llenguatge no verbal i el to de veu per contribuir a reduir la tensió de les converses. Aquesta experiència em va permetre desenvolupar competències relacionades amb la resistència a l'estrès, la gestió de conflictes, la comunicació interpersonal i la presa de decisions sota pressió.</p>
+          <div class="mostra-competencies"><span class="comp-tag">Resistència a l'estrès</span><span class="comp-tag">Gestió de conflictes</span><span class="comp-tag">Comunicació interpersonal</span><span class="comp-tag">Presa de decisions</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mostra-item">
+      <div class="mostra-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleMostra(this)">
+        <div><p class="mostra-num" data-ca="Mostra 04" data-es="Muestra 04">Mostra 04</p><p class="mostra-title" data-ca="Ús del francès com a llengua de suport" data-es="Uso del francés como lengua de apoyo">Ús del francès com a llengua de suport</p></div>
+        <span class="mostra-arrow">›</span>
+      </div>
+      <div class="mostra-body">
+        <div class="mostra-content">
+          <p data-ca="Tot i que inicialment les pràctiques estaven plantejades per desenvolupar-se principalment en anglès, en diverses ocasions vaig haver d'utilitzar el francès per comunicar-me amb alguns participants del torneig." data-es="Aunque inicialmente las prácticas estaban planteadas para desarrollarse principalmente en inglés, en varias ocasiones tuve que utilizar el francés para comunicarme con algunos participantes del torneo.">Tot i que inicialment les pràctiques estaven plantejades per desenvolupar-se principalment en anglès, en diverses ocasions vaig haver d'utilitzar el francès per comunicar-me amb alguns participants del torneig.</p>
+          <p data-ca="Aquestes situacions van posar a prova la meva capacitat d'adaptació lingüística, ja que era necessari canviar ràpidament d'una llengua a una altra segons les necessitats dels interlocutors. El fet de poder utilitzar una llengua addicional va contribuir a facilitar la comunicació i a millorar l'experiència dels participants." data-es="Estas situaciones pusieron a prueba mi capacidad de adaptación lingüística, ya que era necesario cambiar rápidamente de una lengua a otra según las necesidades de los interlocutores. El hecho de poder utilizar una lengua adicional contribuyó a facilitar la comunicación y a mejorar la experiencia de los participantes.">Aquestes situacions van posar a prova la meva capacitat d'adaptació lingüística, ja que era necessari canviar ràpidament d'una llengua a una altra segons les necessitats dels interlocutors. El fet de poder utilitzar una llengua addicional va contribuir a facilitar la comunicació i a millorar l'experiència dels participants.</p>
+          <p data-ca="Aquesta experiència va demostrar la importància de la flexibilitat lingüística en contextos internacionals i va reforçar la meva confiança a l'hora de treballar en entorns multilingües." data-es="Esta experiencia demostró la importancia de la flexibilidad lingüística en contextos internacionales y reforzó mi confianza a la hora de trabajar en entornos multilingües.">Aquesta experiència va demostrar la importància de la flexibilitat lingüística en contextos internacionals i va reforçar la meva confiança a l'hora de treballar en entorns multilingües.</p>
+          <div class="mostra-competencies"><span class="comp-tag">Canvi de codi lingüístic</span><span class="comp-tag">Multilingüisme</span><span class="comp-tag">Flexibilitat lingüística</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMACIÓ -->
+<section id="formacio">
+  <div class="section-label" data-ca="Estudis" data-es="Estudios">Estudis</div>
+  <h2 class="section-title"><em data-ca="Formació" data-es="Formación">Formació</em><br><span data-ca="i eines" data-es="y herramientas">i eines</span></h2>
+  <div class="formacio-grid fade-up">
+    <div>
+      <p class="formacio-bloc-title" data-ca="Formació acadèmica" data-es="Formación académica">Formació acadèmica</p>
+      <div class="formacio-entry"><p class="formacio-year">2022–2026</p><p class="formacio-name" data-ca="Grau en Traducció i Interpretació" data-es="Grado en Traducción e Interpretación">Grau en Traducció i Interpretació</p><p class="formacio-inst">Universitat Autònoma de Barcelona</p></div>
+      <div class="formacio-entry"><p class="formacio-year">2020–2022</p><p class="formacio-name" data-ca="Batxillerat social — Matrícula d'honor" data-es="Bachillerato social — Matrícula de honor">Batxillerat social — Matrícula d'honor</p><p class="formacio-inst">Institut Almatà</p></div>
+      <div class="formacio-entry"><p class="formacio-year">2016–2020</p><p class="formacio-name" data-ca="Educació Secundària Obligatòria" data-es="Educación Secundaria Obligatoria">Educació Secundària Obligatòria</p><p class="formacio-inst">Institut Almatà</p></div>
+      <p class="formacio-bloc-title" style="margin-top:2rem" data-ca="Formació complementària" data-es="Formación complementaria">Formació complementària</p>
+      <div class="formacio-entry"><p class="formacio-year">2026</p><p class="formacio-name" data-ca="Congrés d'Ètica i Bioètica Interdisciplinar" data-es="Congreso de Ética y Bioética Interdisciplinar">Congrés d'Ètica i Bioètica Interdisciplinar</p></div>
+      <div class="formacio-entry"><p class="formacio-year">2024</p><p class="formacio-name" data-ca="Seminari sobre la Traducció a Catalunya" data-es="Seminario sobre la Traducción en Cataluña">Seminari sobre la Traducció a Catalunya</p><p class="formacio-inst" data-ca="Associació d'Escriptors en Llengua Catalana (AELC)" data-es="Asociación de Escritores en Lengua Catalana (AELC)">Associació d'Escriptors en Llengua Catalana (AELC)</p></div>
+    </div>
+    <div>
+      <p class="formacio-bloc-title" data-ca="Programari de traducció" data-es="Software de traducción">Programari de traducció</p>
+      <div class="eines">
+        <div class="eina">SDL Trados Studio</div>
+        <div class="eina">OmegaT</div>
+        <div class="eina" data-ca="Eines CAT generals" data-es="Herramientas CAT generales">Eines CAT generals</div>
+      </div>
+      <p class="formacio-bloc-title" style="margin-top:2rem" data-ca="Ofimàtica" data-es="Ofimática">Ofimàtica</p>
+      <div class="eines">
+        <div class="eina">Microsoft Office</div>
+      </div>
+    </div>
+    <div>
+      <p class="formacio-bloc-title" data-ca="Perfil professional" data-es="Perfil profesional">Perfil professional</p>
+      <ul class="perfil-list" style="font-family:var(--font-body)">
+        <li data-ca="Interpretació d'enllaç EN–CA/ES" data-es="Interpretación de enlace EN–CA/ES">Interpretació d'enllaç EN–CA/ES</li>
+        <li data-ca="Traducció literària anglès–català/castellà" data-es="Traducción literaria inglés–catalán/castellano">Traducció literària anglès–català/castellà</li>
+        <li data-ca="Correcció i revisió de textos: català i castellà" data-es="Corrección y revisión de textos: catalán y castellano">Correcció i revisió de textos: català i castellà</li>
+        <li data-ca="Gestió de projectes" data-es="Gestión de proyectos">Gestió de projectes</li>
+        <li data-ca="Docència: català, castellà, anglès i japonès" data-es="Docencia: catalán, castellano, inglés y japonés">Docència: català, castellà, anglès i japonès</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FACTURA -->
+<section id="factura">
+  <div class="section-label" data-ca="Documents" data-es="Documentos">Documents</div>
+  <h2 class="section-title"><em data-ca="Factura" data-es="Factura">Factura</em><br><span data-ca="de mostra" data-es="de muestra">de mostra</span></h2>
+  <p style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:2rem;max-width:500px" data-ca="Factura de mostra dels serveis prestats durant les pràctiques professionals." data-es="Factura de muestra de los servicios prestados durante las prácticas profesionales.">Factura de mostra dels serveis prestats durant les pràctiques professionals.</p>
+  <div class="factura-wrap fade-up">
+    <div class="factura-doc">
+      <div class="factura-header">
+        <div class="factura-from"><strong>Maria del Mar Vega Díaz</strong>C/ Diagonal, 48, Cerdanyola del Vallès, 08290<br>mariadelmar@vegadiaz.com · (+34) 644 610 543<br>NIF: 12345678A</div>
+        <div style="text-align:right"><div class="factura-num"><small data-ca="Factura núm." data-es="Factura núm.">Factura núm.</small>001/2026</div><p style="font-size:0.75rem;color:var(--ink-muted);margin-top:0.25rem">03/06/2026</p></div>
+      </div>
+      <div class="factura-parties">
+        <div><p class="factura-party-label" data-ca="Client" data-es="Cliente">Client</p><div class="factura-party-info"><strong>Global Connect Services S.L.</strong>Carrer Negocis 45, Barcelona<br>NIF: B98765432</div></div>
+        <div><p class="factura-party-label" data-ca="Concepte" data-es="Concepto">Concepte</p><div class="factura-party-info" data-ca="Servei d'interpretació d'enllaç anglès–català/castellà durant reunió comercial internacional." data-es="Servicio de interpretación de enlace inglés–catalán/castellano durante reunión comercial internacional.">Servei d'interpretació d'enllaç anglès–català/castellà durant reunió comercial internacional.</div></div>
+      </div>
+      <table class="factura-table">
+        <thead><tr><th data-ca="Servei" data-es="Servicio">Servei</th><th data-ca="Unitats" data-es="Unidades">Unitats</th><th data-ca="Preu unit." data-es="Precio unit.">Preu unit.</th><th>Subtotal</th></tr></thead>
+        <tbody>
+          <tr><td data-ca="Interpretació d'enllaç (EN–CA/ES)" data-es="Interpretación de enlace (EN–CA/ES)">Interpretació d'enllaç (EN–CA/ES)</td><td>4 h</td><td>45,00 €</td><td>180,00 €</td></tr>
+          <tr><td data-ca="Preparació prèvia (glossari i documentació)" data-es="Preparación previa (glosario y documentación)">Preparació prèvia (glossari i documentació)</td><td>2 h</td><td>25,00 €</td><td>50,00 €</td></tr>
+        </tbody>
+      </table>
+      <div class="factura-totals"><div></div><div>
+        <div class="factura-total-row"><span>Subtotal</span><span>230,00 €</span></div>
+        <div class="factura-total-row"><span>IVA (21%)</span><span>48,30 €</span></div>
+        <div class="factura-total-row"><span>IRPF (−15%)</span><span>−34,50 €</span></div>
+        <div class="factura-total-row final"><span data-ca="Total a pagar" data-es="Total a pagar">Total a pagar</span><span class="amount">243,80 €</span></div>
+      </div></div>
+    </div>
+    <button class="btn-primary" onclick="window.print()" data-ca="Descarregar / Imprimir factura" data-es="Descargar / Imprimir factura">Descarregar / Imprimir factura</button>
+  </div>
+</section>
+
+<!-- CONTACTE -->
+<section id="contacte">
+  <div class="section-label">Contacte</div>
+  <h2 class="section-title"><em data-ca="Parlem" data-es="Hablemos">Parlem</em></h2>
+  <div class="contacte-grid">
+    <div class="contacte-info fade-up">
+      <div class="contacte-item"><span class="contacte-label" data-ca="Telèfon" data-es="Teléfono">Telèfon</span><span class="contacte-value"><a href="tel:+34644610543">(+34) 644 610 543</a></span></div>
+      <div class="contacte-item"><span class="contacte-label" data-ca="Correu electrònic" data-es="Correo electrónico">Correu electrònic</span><span class="contacte-value"><a href="mailto:mariadelmar@vegadiaz.com">mariadelmar@vegadiaz.com</a></span></div>
+      <div class="contacte-item"><span class="contacte-label" data-ca="Ubicació" data-es="Ubicación">Ubicació</span><span class="contacte-value">Cerdanyola del Vallès, Barcelona</span></div>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/maria-del-mar-vega-a1786836a/" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+        <a href="mailto:mariadelmar@vegadiaz.com" class="social-link" aria-label="Correu">@</a>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="form-group"><label class="form-label" for="nom" data-ca="Nom i cognoms" data-es="Nombre y apellidos">Nom i cognoms</label><input class="form-input" type="text" id="nom" placeholder="Anna García" autocomplete="name"></div>
+      <div class="form-group"><label class="form-label" for="email" data-ca="Correu electrònic" data-es="Correo electrónico">Correu electrònic</label><input class="form-input" type="email" id="email" placeholder="anna@empresa.com" autocomplete="email"></div>
+      <div class="form-group"><label class="form-label" for="missatge" data-ca="Missatge" data-es="Mensaje">Missatge</label><textarea class="form-textarea" id="missatge" placeholder="Descriu el teu projecte o consulta..."></textarea></div>
+      <button class="btn-send" type="button" onclick="handleForm()" data-ca="Enviar missatge" data-es="Enviar mensaje">Enviar missatge</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Maria del Mar Vega Díaz</span>
+  <span data-ca="Traductora i Intèrpret · Cerdanyola del Vallès" data-es="Traductora e Intérprete · Cerdanyola del Vallès">Traductora i Intèrpret · Cerdanyola del Vallès</span>
+</footer>
+
+<script>
+  let lang = 'ca';
+  const btn = document.getElementById('lang-btn');
+  btn.addEventListener('click', () => {
+    lang = lang === 'ca' ? 'es' : 'ca';
+    btn.textContent = lang === 'ca' ? 'ES' : 'CA';
+    document.querySelectorAll('[data-ca]').forEach(el => { el.textContent = el.getAttribute('data-' + lang); });
+    document.querySelector('html').setAttribute('lang', lang === 'ca' ? 'ca' : 'es');
+  });
+  const ham = document.getElementById('hamburger');
+  const menu = document.getElementById('nav-menu');
+  ham.addEventListener('click', () => { const o = menu.classList.toggle('open'); ham.setAttribute('aria-expanded', o); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  function toggleMostra(h) {
+    const it = h.closest('.mostra-item');
+    const was = it.classList.contains('open');
+    document.querySelectorAll('.mostra-item').forEach(i => { i.classList.remove('open'); i.querySelector('.mostra-header').setAttribute('aria-expanded', 'false'); });
+    if (!was) { it.classList.add('open'); h.setAttribute('aria-expanded', 'true'); }
+  }
+  document.querySelectorAll('.mostra-header').forEach(h => h.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMostra(h); } }));
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  function handleForm() {
+    const n = document.getElementById('nom').value.trim();
+    const e = document.getElementById('email').value.trim();
+    const m = document.getElementById('missatge').value.trim();
+    const b = document.querySelector('.btn-send');
+    if (!n || !e || !m) { b.textContent = lang === 'ca' ? 'Omple tots els camps' : 'Rellena todos los campos'; b.style.background = '#888'; setTimeout(() => { b.textContent = lang === 'ca' ? 'Enviar missatge' : 'Enviar mensaje'; b.style.background = ''; }, 2000); return; }
+    b.textContent = lang === 'ca' ? 'Missatge enviat ✓' : 'Mensaje enviado ✓'; b.style.background = '#2a7a4a';
+    setTimeout(() => { b.textContent = lang === 'ca' ? 'Enviar missatge' : 'Enviar mensaje'; b.style.background = ''; document.getElementById('nom').value = ''; document.getElementById('email').value = ''; document.getElementById('missatge').value = ''; }, 3000);
+  }
+</script>
+</body>
+</html>
